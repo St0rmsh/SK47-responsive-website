@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+
+
+body{
+    overflow-x: hidden;
+}
+.moveX{
+animation-name: moveAnimations;
+animation-duration:6s;
+animation-iteration-count: infinite;
+animation-timing-function: linear;
+}
+
+.moveLink{
+    opacity: 0;
+    transition: all ease 0.2s;
+}
+.link:hover .moveLink{
+    opacity: 1;
+}
+
+@keyframes moveAnimations{
+    from{
+        transform: translate(0);
+    }
+    to{
+        transform: translate(-100%);
+    }
+}
+
+
+
+.marquee-wrapper {
+  background: #d3fd50;
+  overflow: hidden;
+  transform: rotate(-6deg); 
+  will-change: transform;
+  transition: background 0.4s ease;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 4rem;
+  white-space: nowrap;
+  padding: 2.5rem 0;
+  animation: marquee-left 10s linear infinite;
+}
+
+.marquee-track span {
+  font-size: clamp(2rem, 4vw, 7rem);
+  font-weight: 700;
+  color: #000;
+}
+
+.marquee-wrapper:hover {
+  background: #fff;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation: marquee-right 10s linear infinite;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
